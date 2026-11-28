@@ -309,17 +309,29 @@ function Listing({ type, data, reload, onSaved }) {
   const [deleting, setDeleting] = useState(null);
   const [deleteError, setDeleteError] = useState('');
   const remove = async (item) => {
+    const childCount =
+      type === 'categories'
+        ? data.categories.filter((category) => category.parent === item.slug).length
+        : 0;
+    const childMessage = childCount
+      ? ` Its ${childCount} subcategories will be kept and moved up one level.`
+      : '';
     if (
       deleting ||
       !window.confirm(
-        `Delete “${item.title}”? This cannot be undone. Uploaded image files will be kept.`,
+        `Delete “${item.title}”? This cannot be undone.${childMessage} Uploaded image files will be kept.`,
       )
     )
       return;
     setDeleting(item.id);
     setDeleteError('');
     try {
-      await adminRequest(`${type}/${item.id}`, {}, undefined, 'DELETE');
+      await adminRequest(
+        `${type}/${item.id}`,
+        { preserveSubcategories: childCount > 0 },
+        undefined,
+        'DELETE',
+      );
       onSaved(`“${item.title}” deleted successfully.`);
     } catch (error) {
       setDeleteError(error.message);
