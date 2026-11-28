@@ -80,7 +80,7 @@ export default function AdminPortal() {
           </NavLink>
         </nav>
         <div className="admin-sidebar-bottom">
-          <span className="admin-status-dot" /> Local workspace<p>Catalogue management</p>
+          <span className="admin-status-dot" /> Admin workspace<p>Catalogue management</p>
           <Link to="/">
             Visit storefront <ArrowUpRight size={16} />
           </Link>
@@ -274,7 +274,7 @@ function ProductTable({ products, categories, onDelete, deleting }) {
         <tbody>
           {products.map((item) => (
             <tr key={item.id}>
-              <td>
+              <td data-label="Product">
                 <div className="admin-product-cell">
                   <Photo src={item.image} title={item.title} />
                   <div>
@@ -283,18 +283,18 @@ function ProductTable({ products, categories, onDelete, deleting }) {
                   </div>
                 </div>
               </td>
-              <td>
+              <td data-label="Collection">
                 {categories.find((cat) => cat.slug === item.category)?.title || item.category}
               </td>
-              <td>
+              <td data-label="Price">
                 {item.priceINR == null ? 'On request' : `₹${item.priceINR.toLocaleString('en-IN')}`}
               </td>
-              <td>
+              <td data-label="Status">
                 <span className={`admin-badge ${item.isActive ? 'is-active' : ''}`}>
                   {item.isActive ? 'Active' : 'Draft'}
                 </span>
               </td>
-              <td>
+              <td data-label="Actions">
                 <ItemActions type="products" item={item} onDelete={onDelete} deleting={deleting} />
               </td>
             </tr>
