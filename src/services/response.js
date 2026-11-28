@@ -1,5 +1,10 @@
 /** Parse API responses without displaying HTML hosting errors as JSON exceptions. */
 export async function readApiResponse(response) {
+  if (response.status === 413) {
+    throw new Error(
+      'The server rejected the upload size. Ask the server administrator to increase the Nginx upload limit.',
+    );
+  }
   const contentType = response.headers?.get('content-type');
   if (contentType && !contentType.toLowerCase().includes('application/json')) {
     throw new Error(

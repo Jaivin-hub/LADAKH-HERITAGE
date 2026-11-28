@@ -36,8 +36,9 @@ export default function ImageUploader({
     setUploading(true);
     onBusyChange(true);
     try {
-      const results = await uploadAdminImages(files);
-      onChange([...images, ...results.map((image) => image.path)]);
+      await uploadAdminImages(files, (results) => {
+        onChange([...images, ...results.map((image) => image.path)]);
+      });
     } catch (err) {
       setError(err.message || 'Upload failed. Please try again.');
     } finally {
@@ -76,12 +77,12 @@ export default function ImageUploader({
         <Upload size={24} />
         <strong>
           {uploading
-            ? 'Uploading your photos…'
+            ? 'Optimising and uploading…'
             : maxImages === 1
               ? 'Upload category image'
               : 'Upload product photos'}
         </strong>
-        <span>JPG, PNG or WebP · up to 8 MB each</span>
+        <span>JPG, PNG or WebP · up to 8 MB each · automatically optimised</span>
         <small>
           {maxImages === 1
             ? 'Choose one photo'
